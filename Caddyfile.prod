@@ -1,0 +1,24 @@
+# Production Caddy reverse proxy for NORDGRID
+# Run: AS2_DOMAIN=as2.customer.example APP_DOMAIN=edi.customer.example caddy run --config Caddyfile.prod
+
+{$AS2_DOMAIN} {
+    # Partner AS2 1.2 endpoint (HTTPS -> dedicated AS2 listener on 127.0.0.1:10080)
+    request_body {
+        max_size 64MB
+    }
+    reverse_proxy 127.0.0.1:10080 {
+        header_up X-Forwarded-Proto https
+        flush_interval -1
+    }
+}
+
+{$APP_DOMAIN} {
+    # Operations Studio UI, REST API, SSE logs, and /mcp (protect additionally with VPN/Tailscale or IP allowlist)
+    request_body {
+        max_size 64MB
+    }
+    reverse_proxy 127.0.0.1:8080 {
+        header_up X-Forwarded-Proto https
+        flush_interval -1
+    }
+}

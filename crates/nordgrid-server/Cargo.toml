@@ -1,0 +1,42 @@
+[package]
+name = "nordgrid-server"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[[bin]]
+name = "nordgrid"
+path = "src/main.rs"
+
+[dependencies]
+nordgrid-core = { path = "../nordgrid-core" }
+nordgrid-crypto = { path = "../nordgrid-crypto" }
+nordgrid-as2 = { path = "../nordgrid-as2" }
+nordgrid-sftp = { path = "../nordgrid-sftp" }
+nordgrid-oftp2 = { path = "../nordgrid-oftp2" }
+tokio = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+reqwest = { workspace = true }
+rustls = { workspace = true }
+ring = "0.17"
+serde = { workspace = true }
+serde_json = { workspace = true }
+roxmltree = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+futures = { workspace = true }
+async-stream = "0.3"
+base64 = { workspace = true }
+sha2 = { workspace = true }
+md-5 = { workspace = true }
+hex = { workspace = true }
+
+[dev-dependencies]
+flate2 = { workspace = true }
+rusqlite = { workspace = true }

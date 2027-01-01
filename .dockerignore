@@ -1,0 +1,6 @@
+.env
+.git
+target
+nordgrid-data
+nordgrid-selftest-data
+reference

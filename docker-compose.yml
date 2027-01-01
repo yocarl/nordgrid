@@ -1,0 +1,38 @@
+services:
+  nordgrid:
+    build: .
+    container_name: nordgrid
+    stop_grace_period: 20s
+    environment:
+      NORDGRID_PRODUCTION: "${NORDGRID_PRODUCTION:-true}"
+      NORDGRID_API_TOKEN: "${NORDGRID_API_TOKEN:?Set NORDGRID_API_TOKEN (e.g. openssl rand -hex 32)}"
+      NORDGRID_MASTER_KEY: "${NORDGRID_MASTER_KEY:?Set NORDGRID_MASTER_KEY (e.g. openssl rand -hex 32)}"
+      NORDGRID_TRUST_PROXY: "${NORDGRID_TRUST_PROXY:-true}"
+      NORDGRID_PUBLIC_URL: "${NORDGRID_PUBLIC_URL:-}"
+      NORDGRID_WEBHOOK_URL: "${NORDGRID_WEBHOOK_URL:-}"
+      NORDGRID_WEBHOOK_SECRET: "${NORDGRID_WEBHOOK_SECRET:-}"
+      NORDGRID_ALERT_WEBHOOK_URL: "${NORDGRID_ALERT_WEBHOOK_URL:-}"
+      NORDGRID_ALLOW_PRIVATE_WEBHOOKS: "${NORDGRID_ALLOW_PRIVATE_WEBHOOKS:-}"
+      # Optional: second OFTP2 port for partners without TLS, e.g. 0.0.0.0:3305 (see README.md; publish it below too)
+      NORDGRID_OFTP2_PLAIN_ADDR: "${NORDGRID_OFTP2_PLAIN_ADDR:-}"
+      # Optional: move old documents to S3 storage (see README.md)
+      NORDGRID_S3_ENDPOINT: "${NORDGRID_S3_ENDPOINT:-}"
+      NORDGRID_S3_REGION: "${NORDGRID_S3_REGION:-}"
+      NORDGRID_S3_BUCKET: "${NORDGRID_S3_BUCKET:-}"
+      NORDGRID_S3_ACCESS_KEY_ID: "${NORDGRID_S3_ACCESS_KEY_ID:-}"
+      NORDGRID_S3_SECRET_ACCESS_KEY: "${NORDGRID_S3_SECRET_ACCESS_KEY:-}"
+      NORDGRID_DOCUMENT_DAYS: "${NORDGRID_DOCUMENT_DAYS:-}"
+    ports:
+      # Management UI/API & AS2 bound to loopback by default; front with Caddy (Caddyfile.prod) for HTTPS
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:10080:10080"
+      # SFTP and OFTP2 for partners. On this computer only until you set NORDGRID_BIND=0.0.0.0. Docker's ports
+      # bypass ufw, so first allow only your partners' addresses in the firewall in front of the server (README.md).
+      - "${NORDGRID_BIND:-127.0.0.1}:2222:2222"
+      - "${NORDGRID_BIND:-127.0.0.1}:6619:6619"
+    volumes:
+      - nordgrid_data:/data
+    restart: unless-stopped
+
+volumes:
+  nordgrid_data:

@@ -1,0 +1,7 @@
+/target/
+/nordgrid-data/
+/nordgrid-selftest-data/
+/reference/
+*.sqlite*
+.DS_Store
+.env

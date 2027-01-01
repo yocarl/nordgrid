@@ -1,0 +1,23 @@
+[package]
+name = "nordgrid-sftp"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+nordgrid-core = { path = "../nordgrid-core" }
+nordgrid-crypto = { path = "../nordgrid-crypto" }
+tokio = { workspace = true }
+russh = { workspace = true }
+russh-sftp = { workspace = true }
+ssh-key = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }

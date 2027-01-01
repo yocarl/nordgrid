@@ -1,0 +1,26 @@
+[package]
+name = "nordgrid-as2"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+nordgrid-core = { path = "../nordgrid-core" }
+nordgrid-crypto = { path = "../nordgrid-crypto" }
+tokio = { workspace = true }
+axum = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+base64 = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+bytes = { workspace = true }
+
+[dev-dependencies]
+rustls = { workspace = true }
